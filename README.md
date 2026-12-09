@@ -115,7 +115,7 @@ cargo build --release --target x86_64-pc-windows-msvc
 ./scripts/package-windows.ps1 -Version 0.7.4
 ```
 
-`.github/workflows/windows.yml` 会在普通推送和拉取请求上运行格式检查、测试、Clippy 和 release 编译；手动运行时生成单文件 EXE 并检查动态运行库依赖；`v0.7.4` 这类与 Cargo 版本一致的标签还会把 EXE 附加到 GitHub Release。
+`.github/workflows/windows.yml` 会在普通推送和拉取请求上运行格式检查、测试、Clippy 和 release 编译；手动运行时生成单文件 EXE 并作为工作流产物提供下载。
 
 在 Apple Silicon macOS 上也可直接交叉生成同一单文件 EXE：先安装 `cargo-xwin`，再以 `LUMIX_SKIP_WINDOWS_RESOURCES=1 cargo xwin build --release --target x86_64-pc-windows-msvc --cross-compiler clang --bin lumix-33-lut-maker` 完成链接，最后运行 `cargo run --release --example package_windows_exe -- target/x86_64-pc-windows-msvc/release/lumix-33-lut-maker.exe dist/0.7.4/LUMIX-LUT-Maker-0.7.4-windows-x64.exe`。最后一步会跨平台写入并校验图标、manifest 和版本资源。
 
